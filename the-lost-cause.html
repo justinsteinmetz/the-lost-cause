@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Ceremony — God and Mammon · Instrument III</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --parchment: #F3ECD8;
+  --parchment-deep: #EAE0C3;
+  --ink: #261D14;
+  --ink-soft: #5B4C3A;
+  --rubric: #8C3526;
+  --ledger: #3F5536;
+  --gold: #9C7A3C;
+  --edge: #C9BB95;
+  --stone: #6B6458;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(ellipse at 20% -10%, rgba(255,253,244,0.55), transparent 55%),
+    radial-gradient(ellipse at 100% 110%, rgba(0,0,0,0.05), transparent 60%),
+    var(--parchment);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 5vw, 1.5rem) 8rem;
+}
+
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+
+h1.title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1.0;
+  margin: 0.2rem 0 0.2rem;
+}
+
+.dateline {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+
+hr.rule {
+  border: none;
+  border-top: 1px solid var(--edge);
+  margin: 2rem 0;
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+.brief { margin-bottom: 1.5rem; }
+.brief p { font-size: 1rem; color: var(--ink-soft); margin: 0 0 0.75rem; }
+.brief p strong { color: var(--ink); font-weight: 500; }
+
+.programme {
+  border: 1px solid var(--stone);
+  padding: 1.4rem 1.8rem;
+  margin-bottom: 1.75rem;
+  background: var(--parchment-deep);
+  text-align: center;
+}
+
+.programme-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.04em;
+}
+
+.programme-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 0.75rem;
+}
+
+.programme-rule { border: none; border-top: 1px solid var(--edge); margin: 0.75rem 0; }
+
+.programme-detail {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.speech {
+  background: var(--parchment-deep);
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  padding: 1.6rem 1.8rem;
+  margin: 0 0 1.5rem;
+}
+
+.speech-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 0.9rem;
+}
+
+.speech-text {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.2vw, 1.12rem);
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.speech-text p { margin: 0 0 0.9rem; }
+.speech-text p:last-child { margin-bottom: 0; }
+
+/* Stage 2 — racial reveal */
+.speech.reveal-race {
+  border-left: 3px solid var(--rubric);
+}
+.speech.reveal-race .speech-label { color: var(--rubric); }
+
+/* Stage 3 — the whipping passage */
+.speech.reveal-act {
+  border-left: 3px solid var(--stone);
+  background: var(--parchment);
+}
+.speech.reveal-act .speech-label { color: var(--stone); }
+
+.task {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+  color: var(--ink);
+  line-height: 1.35;
+  margin: 1.75rem 0 0.75rem;
+}
+
+.response-area {
+  width: 100%;
+  min-height: 80px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--edge);
+  font-family: 'DM Sans', sans-serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.95rem;
+  color: var(--ink);
+  line-height: 1.6;
+  padding: 8px 0;
+  resize: none;
+  outline: none;
+  transition: border-color 0.15s;
+  display: block;
+}
+.response-area:focus { border-bottom-color: var(--gold); }
+.response-area::placeholder { color: var(--edge); }
+
+.advance-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.75rem;
+}
+
+.btn-advance {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.75rem 2rem;
+  border-radius: 2px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--parchment);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-advance:hover { opacity: 0.82; }
+
+/* TIMELINE */
+.timeline-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.75rem;
+}
+
+.timeline {
+  margin: 0.5rem 0 1.75rem;
+  border: 1px solid var(--edge);
+  background: var(--parchment-deep);
+}
+
+.tl-row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  border-bottom: 1px solid var(--edge);
+}
+.tl-row:last-child { border-bottom: none; }
+
+.tl-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--stone);
+  padding: 0.85rem 1rem;
+  border-right: 1px solid var(--edge);
+  display: flex;
+  align-items: flex-start;
+  padding-top: 0.95rem;
+}
+
+.tl-event {
+  font-size: 0.92rem;
+  color: var(--ink);
+  padding: 0.85rem 1.2rem;
+  line-height: 1.55;
+}
+
+.tl-event em {
+  font-style: italic;
+  color: var(--ink-soft);
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.88rem;
+}
+
+.tl-row.pivot .tl-date { color: var(--rubric); font-weight: 500; }
+.tl-row.pivot .tl-event { font-weight: 500; }
+
+.final-block {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--edge);
+}
+
+.final-question {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+  color: var(--ink);
+  line-height: 1.3;
+  font-style: italic;
+}
+
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="eyebrow">God and Mammon &nbsp;·&nbsp; Instrument III</div>
+    <h1 class="title">A Ceremony</h1>
+    <div class="dateline">Chapel Hill, North Carolina, 1913</div>
+  </header>
+
+  <hr class="rule">
+
+  <!-- STAGE 1 — HONOUR -->
+  <section class="screen active" id="s1">
+    <div class="brief">
+      <p>You are attending a ceremony at a university in the American South. A statue is being unveiled. A speaker addresses the crowd.</p>
+      <p><strong>Read the speech.</strong></p>
+    </div>
+
+    <div class="programme">
+      <div class="programme-title">Dedication Ceremony</div>
+      <div class="programme-sub">University of North Carolina · June 2, 1913</div>
+      <hr class="programme-rule">
+      <div class="programme-detail">
+        Address by General Julian S. Carr<br>
+        Confederate veteran · Philanthropist · Benefactor of the University
+      </div>
+    </div>
+
+    <div class="speech">
+      <div class="speech-label">From the address</div>
+      <div class="speech-text">
+        <p>The Confederate soldier was asked to do more than fall in battle. He was asked to endure, to sacrifice, to remain faithful — and he did so with a courage and a steadfastness that few soldiers in the history of the world have equalled.</p>
+        <p>He gave up everything. He returned to find his land broken, his world destroyed. He rebuilt it. And the spirit with which he rebuilt it is the spirit that this monument is intended to preserve.</p>
+        <p>The sons of the men who wore the grey, when they leave this university, will, I trust, think of this monument as an inspiration toward the highest civic and patriotic ideals — duty, honour, courage, and fidelity. These are the virtues upon which a civilisation must be built.</p>
+      </div>
+    </div>
+
+    <p class="task">What values are being celebrated here?</p>
+    <textarea class="response-area" id="r1" placeholder="Write anything." rows="3"></textarea>
+
+    <div class="advance-wrap">
+      <button class="btn-advance" onclick="goTo('s2')">Continue →</button>
+    </div>
+  </section>
+
+  <!-- STAGE 2 — THE RACIAL REVEAL -->
+  <section class="screen" id="s2">
+    <div class="brief">
+      <p>The speech continues.</p>
+    </div>
+
+    <div class="speech reveal-race">
+      <div class="speech-label">Later in the same address</div>
+      <div class="speech-text">
+        <p>The present generation, I am persuaded, scarcely takes note of what the Confederate soldier meant to the welfare of the Anglo Saxon race during the four years immediately succeeding the war, when the bottom rail was on top.</p>
+        <p>Their courage and steadfastness saved the very life of the Anglo Saxon race in the South — Praise God.</p>
+      </div>
+    </div>
+
+    <p class="task">What is actually being remembered?</p>
+    <textarea class="response-area" id="r2" placeholder="Write anything." rows="3"></textarea>
+
+    <div class="advance-wrap">
+      <button class="btn-advance" onclick="goTo('s3')">Continue →</button>
+    </div>
+  </section>
+
+  <!-- STAGE 3 — THE WHIPPING -->
+  <section class="screen" id="s3">
+    <div class="brief">
+      <p>Still the same speech. Still the same ceremony. Still the same crowd.</p>
+    </div>
+
+    <div class="speech reveal-act">
+      <div class="speech-label">Later still</div>
+      <div class="speech-text">
+        <p>I trust I may be pardoned for one allusion, howbeit it is not a seemly thing that a gentleman should utter in behalf of himself. One hundred yards from where we stand, less than ninety days perhaps after my return from Appomattox, I horse-whipped a negro wench until her skirts hung in shreds, because upon the streets of this quiet village she had publicly insulted and maligned a Southern lady, and then rushed for protection to these University buildings where was stationed a garrison of Yankee soldiers.</p>
+        <p>I performed the pleasing duty in the immediate presence of the entire garrison, and for thirty nights afterward slept with a double-barrelled shot gun under my head.</p>
+      </div>
+    </div>
+
+    <p style="font-family:'DM Serif Display',serif; font-style:italic; font-size:clamp(1rem,2.2vw,1.15rem); color:var(--ink-soft); margin-top:1.5rem; line-height:1.4;">The crowd applauded.</p>
+
+    <div class="advance-wrap" style="margin-top:1.25rem;">
+      <button class="btn-advance" onclick="goTo('s4')">What lasted →</button>
+    </div>
+  </section>
+
+  <!-- STAGE 4 — PERSISTENCE -->
+  <section class="screen" id="s4">
+
+    <div class="timeline-label">The Confederacy. The story.</div>
+
+    <div class="timeline">
+      <div class="tl-row">
+        <div class="tl-date">1845</div>
+        <div class="tl-event">Southern Baptist Convention founded to defend the right of slaveholders to serve as missionaries.
+          <em>"The right of holding slaves is clearly established in the Holy Scriptures, both by precept and example." — Richard Furman, 1822</em>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">1861</div>
+        <div class="tl-event">The Confederacy declares itself.</div>
+      </div>
+      <div class="tl-row pivot">
+        <div class="tl-date">1865</div>
+        <div class="tl-event">The Confederacy surrenders. Four years.</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">1865–</div>
+        <div class="tl-event">Confederate monument construction begins. It peaks between 1900 and 1920 — a generation after the war, during the height of Jim Crow.</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">1913</div>
+        <div class="tl-event">Julian Carr speaks at the University of North Carolina. The crowd applauds.</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">1995</div>
+        <div class="tl-event">Southern Baptist Convention issues a formal apology for its founding defence of slavery.</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-date">2018</div>
+        <div class="tl-event">Silent Sam — the statue unveiled that day — is pulled down by protesters. The university had declined to remove it.</div>
+      </div>
+    </div>
+
+    <div class="final-block">
+      <p class="final-question">The Confederacy lasted four years.<br><br>How long did the story last?</p>
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
